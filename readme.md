@@ -232,6 +232,6 @@ jlink --module-path "$JAVA_HOME/jmods" \
 mvn versions:display-plugin-updates
 mvn rewrite:run \
   -Drewrite.recipeArtifactCoordinates=org.openrewrite.recipe:rewrite-spring:RELEASE \
-  -Drewrite.activeRecipes=org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0
+  -Drewrite.activeRecipes=org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_2
 
 ```

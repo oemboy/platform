@@ -9,34 +9,34 @@
     <packaging>pom</packaging>
     <description>platform project pom</description>
     <properties>
-        <project.jdk.version>21</project.jdk.version>
+        <project.jdk.version>25</project.jdk.version>
         <java.version>${project.jdk.version}</java.version>
-        <revision>platform-jdk${project.jdk.version}-2026.09-SNAPSHOT</revision>
+        <revision>platform-jdk${project.jdk.version}-2026.12-SNAPSHOT</revision>
         <maven.compiler.source>${project.jdk.version}</maven.compiler.source>
         <maven.compiler.target>${project.jdk.version}</maven.compiler.target>
         <groovy.targetBytecode>${project.jdk.version}</groovy.targetBytecode>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <lombok.version>1.18.44</lombok.version>
-        <springdoc.version>3.0.2</springdoc.version>
-        <spring-boot.version>4.0.5</spring-boot.version>
+        <lombok.version>1.18.48</lombok.version>
+        <springdoc.version>3.3.0</springdoc.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
         <groovy.version>5.0.4</groovy.version>
-        <guava.version>33.4.8-jre</guava.version>
-        <docker-maven-version>0.48.1</docker-maven-version>
-        <flatten-maven-plugin.version>1.7.3</flatten-maven-plugin.version>
+        <guava.version>33.8.0-jre</guava.version>
+        <docker-maven-version>0.49.0</docker-maven-version>
+        <flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
         <commons-cli.version>1.9.0</commons-cli.version>
         <commons-lang3.version>3.20.0</commons-lang3.version>
         <commons-collections4.version>4.4</commons-collections4.version>
         <commons-io.version>2.21.0</commons-io.version>
         <commons-net.version>3.11.1</commons-net.version>
         <commons-compress.version>1.26.2</commons-compress.version>
-        <mybatis.spring.boot.version>4.0.1</mybatis.spring.boot.version>
-        <cosid.version>2.15.1</cosid.version>
+        <mybatis.spring.boot.version>4.1.0</mybatis.spring.boot.version>
+        <cosid.version>4.1.1</cosid.version>
         <jool.version>0.9.15</jool.version>
         <joor.version>0.9.15</joor.version>
-        <skywalking.version>9.7.0</skywalking.version>
-        <pagehelper-starter.version>2.1.1</pagehelper-starter.version>
+        <skywalking.version>9.8.0</skywalking.version>
+        <pagehelper-starter.version>4.1.1</pagehelper-starter.version>
         <dom4j.version>2.1.3</dom4j.version>
-        <redisson.version>4.3.0</redisson.version>
+        <redisson.version>4.9.0</redisson.version>
         <!--PDM config-->
         <checkstyle.config.location>${devops.site}/checkstyle.xml</checkstyle.config.location>
         <excludeFilter.url>${devops.site}/findbugs-exclude-filter.xml</excludeFilter.url>
@@ -45,7 +45,7 @@
         <origSourceDir>${project.basedir}/src/main/java</origSourceDir>
         <delombokedSourceDir>${project.build.directory}/delombok</delombokedSourceDir>
         <!--jacoco config-->
-        <jacoco.version>0.8.14</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
         <jacoco.reportPath>${project.basedir}/target/jacoco.exec</jacoco.reportPath>
         <!--sonar config-->
         <sonar.projectKey>platform-jdk$project.jdk.version}</sonar.projectKey>
@@ -239,6 +239,11 @@
                 <artifactId>org.jacoco.agent</artifactId>
                 <version>${jacoco.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.google.errorprone</groupId>
+                <artifactId>error_prone_annotations</artifactId>
+                <version>2.52.0</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -249,7 +254,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.6.2</version>
+                    <version>3.7.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
@@ -274,12 +279,12 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-jar-plugin</artifactId>
-                    <version>3.5.0</version>
+                    <version>3.5.1</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.5.5</version>
+                    <version>3.7.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -294,7 +299,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.15.0</version>
+                    <version>3.16.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.sonarsource.scanner.maven</groupId>
@@ -319,17 +324,17 @@
                 <plugin>
                     <groupId>com.github.spotbugs</groupId>
                     <artifactId>spotbugs-maven-plugin</artifactId>
-                    <version>4.9.8.3</version>
+                    <version>4.10.5.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-install-plugin</artifactId>
-                    <version>3.1.4</version>
+                    <version>3.2.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-deploy-plugin</artifactId>
-                    <version>3.1.4</version>
+                    <version>3.2.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -344,7 +349,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-site-plugin</artifactId>
-                    <version>3.20.0</version>
+                    <version>3.22.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -354,12 +359,12 @@
                 <plugin>
                     <groupId>org.openrewrite.maven</groupId>
                     <artifactId>rewrite-maven-plugin</artifactId>
-                    <version>6.35.0</version>
+                    <version>6.46.1</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-toolchains-plugin</artifactId>
-                    <version>3.2.0</version>
+                    <version>3.3.0</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -395,13 +400,12 @@
                     </execution>
                 </executions>
             </plugin>
-
             <plugin>
                 <groupId>org.openrewrite.maven</groupId>
                 <artifactId>rewrite-maven-plugin</artifactId>
                 <configuration>
                     <activeRecipes>
-                        <recipe>org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0</recipe>
+                        <recipe>org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_1</recipe>
                     </activeRecipes>
                     <exclusions>
                         <exclusion>${project.build.directory}/delombok/**</exclusion>
@@ -411,7 +415,7 @@
                     <dependency>
                         <groupId>org.openrewrite.recipe</groupId>
                         <artifactId>rewrite-spring</artifactId>
-                        <version>6.28.2</version>
+                        <version>6.37.1</version>
                     </dependency>
                 </dependencies>
             </plugin>
@@ -436,7 +440,6 @@
                     </annotationProcessorPaths>
                 </configuration>
             </plugin>
-            <!-- findbugs插件 ：静态检查代码的错误-->
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
@@ -488,7 +491,7 @@
             <plugin>
                 <groupId>io.github.git-commit-id</groupId>
                 <artifactId>git-commit-id-maven-plugin</artifactId>
-                <version>9.0.2</version>
+                <version>10.1.1</version>
                 <executions>
                     <execution>
                         <id>get-the-git-infos</id>
@@ -521,8 +524,8 @@
                         <configuration>
                             <rules>
                                 <requireMavenVersion>
-                                    <version>[3.9.14,)</version>
-                                    <message>Maven 3.9.14 is miner acceptable.</message>
+                                    <version>[3.8.9,)</version>
+                                    <message>Maven 3.8.9 is miner acceptable.</message>
                                 </requireMavenVersion>
                             </rules>
                         </configuration>
@@ -531,7 +534,6 @@
             </plugin>
         </plugins>
     </build>
-
     <distributionManagement>
         <repository>
             <id>releases</id>

@@ -39,7 +39,6 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestTemplate;
 
 import lombok.extern.slf4j.Slf4j;
 import net.platform.center.exception.BusinessException;
@@ -124,27 +123,9 @@ public class HttpClientAutoConfiguration {
         return new BufferingClientHttpRequestFactory(new HttpComponentsClientHttpRequestFactory(httpClient));
     }
 
-    @Bean
-    @ConditionalOnMissingBean
-    public RestTemplate restTemplate(ClientHttpRequestFactory clientHttpRequestFactory,
-        List<ClientHttpRequestInterceptor> interceptors) {
-        RestTemplate restTemplate = new RestTemplate(clientHttpRequestFactory);
-        List<HttpMessageConverter<?>> list = restTemplate.getMessageConverters();
-        log.info("正在构建 RestTemplate, 当前转换器数量: {}", list.size());
-        list.forEach(c -> log.info("RestTemplate转换器: {}", c.getClass().getSimpleName()));
-        for (HttpMessageConverter<?> converter : list) {
-            if (converter instanceof StringHttpMessageConverter stringHttpMessageConverter) {
-                stringHttpMessageConverter.setDefaultCharset(StandardCharsets.UTF_8);
-            }
-        }
-        moveLogInterceptor(interceptors);
-        restTemplate.getInterceptors().addAll(interceptors);
-        return restTemplate;
-    }
-
-    @Bean
+    @Bean("restClient")
     @Primary
-    @ConditionalOnMissingBean(RestClient.class)
+    @ConditionalOnMissingBean(name = "restClient")
     public RestClient restClient(ClientHttpRequestFactory clientHttpRequestFactory,
         List<ClientHttpRequestInterceptor> interceptors) {
         return RestClient.builder()
@@ -180,7 +161,7 @@ public class HttpClientAutoConfiguration {
             return interceptors;
         }
         // 1. 检查最后一个元素是不是已经是我们要的日志拦截器
-        if (interceptors.get(interceptors.size() - 1) instanceof HttpClientLogInterceptor) {
+        if (interceptors.getLast() instanceof HttpClientLogInterceptor) {
             return interceptors;
         }
         // 2. 如果最后一位不是，则去前面找并移动, 只处理一个日志拦截器,多个不支持
